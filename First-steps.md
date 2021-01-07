@@ -64,7 +64,7 @@ Here we declare two objects: the first one will let you interact with the actual
 ```
 I'm sure this section has scared many people away from Webbino, but it is there to give you a very exciting possibility, which is the ability to move the same sketch from a supported platform to another: suppose you start developing for an Arduino Uno with an Ethernet shield. Then you decide you want to go wireless and move to an ESP8266: these lines will allow you to do that **without a single change in your sketch**! Well, I lied a bit there: you can copy this section as-is to a new sketch, but you will have to make a few changes to be honest, as different platforms require different parameters. For instance, if you are using a WiFi board, you will need to set the network SSID and password, the WIZ5100 (the chip used on the official Arduino Ethernet shield) needs a MAC address and a CS pin, etc. If you look closely, this section is divided in several sub-sections, one per supported platform, and you will only have to customize the parameters for the one for the platform you are using. After this section has been executed, an object named `netint` will be created, which Webbino will use to interact with the network interface of the platform you are using.
 
-At this point you might ask: *Where do I choose the platform I want to use?* Good question, the answer is [here](TODO).
+At this point you might ask: *Where do I choose the platform I want to use?* Good question, the answer is [[here|The-Configuration-File]].
 
 ```c
 /******************************************************************************
