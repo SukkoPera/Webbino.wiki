@@ -1,6 +1,4 @@
-Welcome to the Webbino wiki!
-
-# Webbino
+**Welcome to the Webbino wiki!**
 
 Webbino is a webserver for Arduino.  I originally wrote it for my [SmartStrip project](https://github.com/SukkoPera/SmartStrip), which required several unique features which were not present in other webservers that were available at the time:
 - Compatible with many network interfaces:
@@ -15,4 +13,4 @@ Webbino is a webserver for Arduino.  I originally wrote it for my [SmartStrip pr
 - Tags like `$WHATEVER$` in HTML pages can be replaced at page request time, allowing the delivery of dynamic contents.
 - Arbitrary functions can be associated to a page, to perform any needed actions.
 
-To learn how to use the library, I strongly recommend to have a look at the vast number of examples that are included with it. This wiki will help you when that is not enough :).
+To learn how to use the library, I strongly recommend to have a look at the vast number of examples that are included with it. This wiki will help you when that is not enough :). Use the menu on the right to navigate.
