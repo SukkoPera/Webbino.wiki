@@ -45,8 +45,8 @@ Here we declare two objects: the first one will let you interact with the actual
 	#include <WebbinoInterfaces/AllWiFi.h>
 
 	// Wi-Fi parameters
-	#define WIFI_SSID        "SukkoNet-TO"
-	#define WIFI_PASSWORD    "everythingyouknowiswrong"
+	#define WIFI_SSID        "ssid"
+	#define WIFI_PASSWORD    "password"
 
 	NetworkInterfaceWiFi netint;
 #elif defined (WEBBINO_USE_FISHINO)
