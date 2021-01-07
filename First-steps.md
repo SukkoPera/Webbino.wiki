@@ -62,7 +62,7 @@ Here we declare two objects: the first one will let you interact with the actual
 	NetworkInterfaceDigiFi netint;
 #endif
 ```
-I'm sure this section has scared many people away from Webbino, but it is there to give you a very exciting possibility, which is the ability to move the same sketch from a supported platform to another: suppose you start developing for an Arduino Uno with an Ethernet shield. Then you decide you want to go wireless and move to an ESP8266: these lines will allow you to do that **without a single change in your sketch**! Well, I lied a bit there: you can copy this section as-is to a new sketch, but you will have to make a few changes to be honest, as different platforms require different parameters. For instance, if you are using a WiFi board, you will need to set the network ESSID and password, the WIZ5100 (the chip used on the official Arduino Ethernet shield) needs a MAC address and a CS pin, etc. If you look closely, this section is divided in several sub-sections, one per supported platform, and you will only have to customize the one for the platform you are using.
+I'm sure this section has scared many people away from Webbino, but it is there to give you a very exciting possibility, which is the ability to move the same sketch from a supported platform to another: suppose you start developing for an Arduino Uno with an Ethernet shield. Then you decide you want to go wireless and move to an ESP8266: these lines will allow you to do that **without a single change in your sketch**! Well, I lied a bit there: you can copy this section as-is to a new sketch, but you will have to make a few changes to be honest, as different platforms require different parameters. For instance, if you are using a WiFi board, you will need to set the network SSID and password, the WIZ5100 (the chip used on the official Arduino Ethernet shield) needs a MAC address and a CS pin, etc. If you look closely, this section is divided in several sub-sections, one per supported platform, and you will only have to customize the parameters for the one for the platform you are using. After this section has been executed, an object named `netint` will be created, which Webbino will use to interact with the network interface of the platform you are using.
 
 At this point you might ask: *Where do I choose the platform I want to use?* Good question, the answer is [here](TODO).
 
@@ -81,8 +81,10 @@ const Page* const pages[] PROGMEM = {
 	&page02,
 	NULL
 };
+```
+This is just what the content conversion script produced, copied verbatim into the sketch.
 
-
+```
 /******************************************************************************
  * MAIN STUFF                                                                 *
  ******************************************************************************/
@@ -95,6 +97,10 @@ void setup () {
 	Serial.println (F("Webbino " WEBBINO_VERSION));
 
 	Serial.println (F("Trying to get an IP address through DHCP"));
+```
+We have finally got to the `setup()` function! It starts initializing the serial port and using it to output a few messages.
+
+```
 #if defined (WEBBINO_USE_ENC28J60) || defined (WEBBINO_USE_WIZ5100) || \
 	defined (WEBBINO_USE_WIZ5500)
 	byte mac[6] = {MAC_ADDRESS};
@@ -111,7 +117,10 @@ void setup () {
 #elif defined (WEBBINO_USE_DIGIFI)
 	bool ok = netint.begin ();
 #endif
+```
+Another scary section that resembles the one above. This just calls the initialization method on the `netint` object that was created above, passing the parameters that were defined in the preceding scary section and storing the result in the `ok` variable: if the network interface was initialized correctly, this will be`, otherwise it will be `false`. The good news: there's no need to touch anything in here, just copy as-is in your sketch!
 
+```
 	if (!ok) {
 		Serial.println (F("Failed to get configuration from DHCP"));
 		while (42)
@@ -124,11 +133,23 @@ void setup () {
 		Serial.println (netint.getNetmask ());
 		Serial.print (F("- Default Gateway: "));
 		Serial.println (netint.getGateway ());
+```
+Here we just tell the user about the result of the initialization of the network interface. If it failed, we'll block forever, since there's some problem that needs to be solved before we can do anything (No cable? No WiFi coverage?).
 
+```
 		webserver.begin (netint);
+```
+Since the network interface was initialized correctly, we can finally initialize the webserver too, handing over the network interface object.
 
+```
 		flashStorage.begin (pages);
+```
+This is the initialization of the content storage: `FlashStorage` requires the "handle" produced by the conversion script.
+```
 		webserver.addStorage (flashStorage);
+```
+Here we tell the webserver what content storage to use. Very simple. And we're done with the `setup()` function!
+```
 	}
 }
 
@@ -136,3 +157,6 @@ void loop () {
 	webserver.loop ();
 }
 ```
+At last, we need to call the webserver `loop()` method at every iteration of the main `loop()` function.
+
+Woo-hoo, wasn't that simple? I really hope so. I'd recommend spending some time on this page, until **everything** is clear. At that point, taking advantage of the advanced features will be a breeze!
