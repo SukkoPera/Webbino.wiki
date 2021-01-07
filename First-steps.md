@@ -1,4 +1,4 @@
-To start out with Webbino, open the `SimpleServer` example. That will serve a single static webpage, which it is the simplest usage you can make of this library. Advanced features will need to be added on the top of this, so it is crucial that you understand every line of this example. Let's analyze it one line at a time. Don't worry, it is easier than it looks!
+To start out with Webbino, open the `SimpleServer` example. It will show you how to serve a single static webpage which it is the simplest usage you can make of this library. Advanced features will be added on the top of this, so it is crucial that you understand every line of this example. Let's analyze it one line at a time. Don't worry, it is easier than it looks!
 
 ```
 #include <Webbino.h>
@@ -10,7 +10,7 @@ You are probably used to lines like this one, as every library will have at leas
 WebServer webserver;
 FlashStorage flashStorage;
 ```
-Here we declare two objects: the first one will let you interact with the actual webserver component in your code, while the second one is the `Storage`, that is where the web pages (and all the rest of the content you want to make available) will reside. Webbino allows you to store your content in different places, it's up to you to choose the one that is more suited to your application:
+Here we declare two objects: the first one will let you interact with the actual webserver component in your code, while the second one is the *Content Storage* of choice, that is where the web pages (and all the rest of the content you want to make available) will reside. Webbino allows you to store your content in different places, it's up to you to choose the one that is better suited to your application:
 - Here we use the `FlashStorage`, which basically embeds the content inside the sketch. This is nice, as you won't have to waste a huge SD card for a few simple pages, but at the same time the content will occupy space inside your flash (remember this is only 32 kB on an Arduino Uno!), limiting the size of your code. It is a good choice when all you have to serve is a few small files. To learn how to convert HTML and other files so that they can be used with this Storage, please have a look at [this page](TODO).
 - If you have to serve many files, the [SdStorage](TODO) is probably a better idea: after all you already have an SD slot on your Ethernet Shield, so why not make use of it?
 - If you are using an ESP8266 or ESP32, you also have another choice: these microcontrollers usually have so large flash memories (4 MB!) that it would be very hard to fill them all with code, so they can also host a filesystem where you can put any files you want. The [LittleFS](TODO) Storage will then help you serve those files with Webbino.
