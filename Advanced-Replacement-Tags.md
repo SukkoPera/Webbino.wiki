@@ -27,4 +27,4 @@ PString& evaluate_relay_status (void *data) {
 	return pBuffer;
 }
 ```
-The first thing we do is recast the `void` pointer to the correct type. We know we passed integers, so we can just transform it into an `int`. So know we know what relay we should check the state of, and in the rest of the code we can access the corresponding array element.
+The first thing we do is recast the `void` pointer to the correct type. We know we passed integers, so we can just transform it into an `int`. So now we know what relay we should check the state of, and in the rest of the code we can access the corresponding array element.
