@@ -48,4 +48,4 @@ This is pretty similar to what we did for the Replacement Tags: we associate the
 ```c
 webserver.associateFunctions (associations);
 ```
-Again, this is the only line that changes in the setup() function and it is similiar to what we did for the Replacement Tags: we tell the webserver to enable the Page Functions functionality by passing the list of associations.
+Again, this is the only line that changes in the `setup()` function and it is similiar to what we did for the Replacement Tags: we tell the webserver to enable the Page Functions functionality by passing the list of associations.
