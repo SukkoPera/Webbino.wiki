@@ -23,5 +23,5 @@ This is what you have to do to initialize the `SdStorage`: it just needs to know
 If the initialization failed, we'll block forever (42 is *the answer to life, the universe and everything* and that includes `How long is forever?`) as probably the SD card was not inserted. We'd better wait for the user to insert one and press the Reset button.
 
 ## Things to keep in mind
-- Support for SD cards must be enabled in the [[Configuration File]].
+- Support for SD cards must be enabled in [[the Configuration File]].
 - More than one Content Storage can be added to the WebServer. If a filename is found on more than one storage, it will be taken from the first one, so the order you add them in is important. The *SDWithFlashFallback* example shows how this lets you have a "fallback" `index.html` file on your flash that welcomes visitors when the SD card is not found, which can be useful if you need to take it off temporarily to update some files or retrieve some data.
