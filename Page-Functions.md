@@ -49,3 +49,11 @@ This is pretty similar to what we did for the Replacement Tags: we associate the
 webserver.associateFunctions (associations);
 ```
 Again, this is the only line that changes in the `setup()` function and it is similiar to what we did for the Replacement Tags: we tell the webserver to enable the Page Functions functionality by passing the list of associations.
+
+## Not using `FlashStorage`?
+If you are not using the `FlashStorage`, you can still use Page Functions, with just a slight syntax change:
+
+```c
+FileFuncAssoc (indexAss, "/index.html", ledToggle);
+```
+If you do the page-function association like this, it will work with all the other content storages (including the *SDStorage*). See the *LedControl_LittleFS* example for reference.
