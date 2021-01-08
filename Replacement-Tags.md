@@ -94,6 +94,6 @@ This is the only line that changes in the setup() function, with regard to the `
 - `subBuffer` is cleared automatically after a tag replacement function is called, so you can just assume it to be empty at the beginning of every tag replacement function.
 - Older Webbino versions used the Pound Sign, `#`, as tag marker, but this was messy because it is often used in HTML with its own meaning, so it had to be changed.
 
-## TODO
+## Further Reading
 There are some advanced aspects of Replacement Tags that are covered [[in a separate page|Advanced Replacement Tags]].
 
