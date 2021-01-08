@@ -82,7 +82,7 @@ EasyReplacementTagArray tags[] PROGMEM = {
 };
 ```
 
-This is just a list of all the tag handlers we have formerly declared. Note that **the list MUST be ended with a `NULL` entry**.
+This is just a list of all the tag handles we have formerly declared. Note that **the list MUST be ended with a `NULL` entry**.
 
 ```c
 webserver.enableReplacementTags (tags);
