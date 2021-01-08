@@ -56,4 +56,4 @@ If you are not using the `FlashStorage`, you can still use Page Functions, with 
 ```c
 FileFuncAssoc (indexAss, "/index.html", ledToggle);
 ```
-If you do the page-function association like this, it will work with all the other content storages (including the *SDStorage*). See the *LedControl_LittleFS* example for reference.
+If you do the page-function association like this, it will work with all the other content storages (including the *SdStorage*). See the *LedControl_LittleFS* example for reference.
