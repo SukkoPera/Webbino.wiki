@@ -27,7 +27,7 @@ HttpStatusCode ledToggle (HTTPRequestParser& request) {
 ```
 This is a *Page Function*. It will be called **before** the associated page (which we'll declare later) is sent to the client. It is called with an `HTTPRequestParser` object that i can use to retrieve the value of any parameter that was passed in the URL request string. In this case, the page was probably called as:
 
-```
+```http
 http://10.0.0.1/index.html?state=on
 ```
 
@@ -43,7 +43,7 @@ FileFuncAssociationArray associations[] PROGMEM = {
 	NULL
 };
 ```
-This is pretty similar to what we did for the Replacement Tags: we associate the Page Function to the page filename (by using the name it was given by the Conversion Script) and make a list of all the association handles. Again, **the list MUST be ended with a NULL entry**.
+This is pretty similar to what we did for the Replacement Tags: we associate the Page Function to the page filename (by using the name it was given by the [[Flash Storage Conversion Script|Preparing Content for the Flash Storage]]) and make a list of all the association handles. Again, **the list MUST be ended with a NULL entry**.
 
 ```c
 webserver.associateFunctions (associations);
