@@ -24,4 +24,4 @@ If the initialization failed, we'll block forever (42 is *the answer to life, th
 
 ## Things to keep in mind
 - Support for SD cards must be enabled in [[the Configuration File]].
-- More than one Content Storage can be added to the WebServer. If a filename is found on more than one storage, it will be taken from the first one, so the order you add them in is important. The *SDWithFlashFallback* example shows how this lets you have a "fallback" `index.html` file on your flash that welcomes visitors when the SD card is not found, which can be useful if you need to take it off temporarily to update some files or retrieve some data.
+- More than one Content Storage can be added to the WebServer at the same time. If a file is found on more than one storage, it will be taken from the first matching one, so the order you add them in is important. The *SDWithFlashFallback* example shows how this lets you have a "fallback" `index.html` file on your flash that welcomes visitors when the SD card is not found, which can be useful if you need to take it off temporarily to update some files or retrieve some data.
