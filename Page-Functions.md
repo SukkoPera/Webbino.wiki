@@ -25,7 +25,7 @@ HttpStatusCode ledToggle (HTTPRequestParser& request) {
 	return HTTP_OK;
 }
 ```
-This is a *Page Function*. It will be called **before** the associated page (which we'll declare later) is sent to the client. It is called with an `HTTPRequestParser` object that i can use to retrieve the value of any parameter that was passed in the URL request string. In this case, the page was probably called as:
+This is a *Page Function*. It will be called just **before** the associated page (which we'll declare later) is sent to the client. It is called with an `HTTPRequestParser` object that can be used to retrieve the value of any parameter that was passed in the URL request string. For instance, the page can be called as:
 
 ```http
 http://10.0.0.1/index.html?state=on
