@@ -10,7 +10,7 @@ EasyReplacementTag (tagRelay2Status, RELAY2_ST, evaluate_relay_status, reinterpr
 EasyReplacementTag (tagRelay3Status, RELAY3_ST, evaluate_relay_status, reinterpret_cast<void *> (3));
 EasyReplacementTag (tagRelay4Status, RELAY4_ST, evaluate_relay_status, reinterpret_cast<void *> (4));
 ```
-As you can see, we associate the same replacement function to different tags, each one with a different fourth argument. Here we explicitly cast it to `void *`, but often this is automatic.
+As you can see, we associate the same replacement function to different tags, each one with a different fourth argument. Here we explicitly cast it to `void *`, but this is often unnecessary.
 
 The actual function looks like this:
 ```c
@@ -27,4 +27,4 @@ PString& evaluate_relay_status (void *data) {
 	return pBuffer;
 }
 ```
-The first we do is recast the `void` pointer to the correct type. We know we passed integers, so we can just transform it into an `int`. So know we know what relay we should check the state of, and in the rest of the code we can access the corresponding array element.
+The first thing we do is recast the `void` pointer to the correct type. We know we passed integers, so we can just transform it into an `int`. So know we know what relay we should check the state of, and in the rest of the code we can access the corresponding array element.
