@@ -20,7 +20,7 @@ Serial.println (F(" done"));
 ```
 This is what you have to do to initialize the `SdStorage`: it just needs to know which *Slave Select* pin to use to address the SD card. `SD_SS` was #defined at the top of the sketch to pin 4: this is the pin that the official Ethernet shield and most other shields use. If you are using a different one, you will have to pick the right one.
 
-If the initialization failed, we'll block forever (42 is *the answer to life, the universe and everything* and that includes `How long is forever?`) as probably the SD card was not inserted. We'd better wait for the user to insert one and press the Reset button.
+If the initialization failed, we'll block forever (*42* is *the answer to life, the universe and everything* and that includes *How long is forever?*) as probably the SD card was not inserted. We'd better wait for the user to insert one and press the Reset button.
 
 ## Things to keep in mind
 - Support for SD cards must be enabled in [[the Configuration File]].
