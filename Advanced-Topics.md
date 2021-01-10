@@ -29,3 +29,6 @@ Note that **using a fixed address is NOT supported on all platforms**.
 
 ## AJAX
 The *Ajax* example is a very simple example of how to use [AJAX techniques](https://en.wikipedia.org/wiki/Ajax_%28programming%29). It's actually pretty useless, as everything is done in the HTML, Webbino does not need anything special to support this.
+
+## TODO
+#ifdef in HTML
