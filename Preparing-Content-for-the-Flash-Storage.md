@@ -10,7 +10,7 @@ Python 3.9.1
 
 Under Linux and macOS you will probably find that it is already installed, while on Windows this is less likely. You can get a good version at [ActiveState](https://www.activestate.com), but others might do.
 
-The script should work with both Python 2.7 and 3.x.
+The script should work with any 3.x version of Python.
 
 ## Preparing the Content Folder ##
 The script will convert all the files it finds under a directory of your choice, recursing into subdirectories, hence you need to put all the content you want to make available in a single directory, with the same exact directory structure you expect to have on the webserver.
