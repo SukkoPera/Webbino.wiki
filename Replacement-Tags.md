@@ -7,7 +7,7 @@ The placeholder text must be a single word enclosed between *Placeholder Markers
 The *ReplacementTags* example sketch will show you how this can be achieved.
 
 ## Code
-Since most of the sketch is very similar to SimpleServer, I will only comment about the differences. Please see [[First Steps]] for any clarifications.
+Since most of the sketch is very similar to *SimpleServer*, I will only comment about the differences. Please see [[First Steps]] for any clarifications.
 
 ```c
 /******************************************************************************
