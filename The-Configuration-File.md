@@ -68,7 +68,6 @@ Define this to enable support for [HTTP Basic Authorization](https://en.wikipedi
 ### #define MAX_USERPASS_LEN 32
 This is the maximum length of the `username:password` string that needs to be hashed for validating Basic Authorization requests.
 
-
 ### #define ENABLE_ALL_METHODS
 By default only the `GET` HTTP method/verb is supported (i.e.: all requests are implicitly assumed to be `GET`s). Define this to enable the parsing of the actual method that was passed in the request. It will be made available to [[Page Functions]] through the `HttpRequest` object.
 
@@ -77,7 +76,7 @@ By default only the `GET` HTTP method/verb is supported (i.e.: all requests are 
 ### #define ENABLE_REST
 Enables some features that will help implementing REST services. Note that you should probably enable `ENABLE_ALL_METHODS` if you need this.
 
-**This feature is currently VEEEERY EXPERIMENTAL.**
+**This feature is currently VEEEERY EXPERIMENTAL and UNDOCUMENTED.**
 
 ### #define ENABLE_EXTRA_MIMETYPES
 By default, only MIME types for `html`, `css`, `js`, `png`, `jpeg`, `gif` and `ico` files are enabled. Define this to enable some extra types, namely `xml`, `pdf`, `zip` and `gz`.
