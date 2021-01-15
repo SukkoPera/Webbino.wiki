@@ -26,7 +26,7 @@ Supports the ESP8266 WiFi module as an add-on to Arduino. You will need Bruno Po
 Supports the ESP8266 as a standalone board. You will need to install the ESP8266 core, available at https://github.com/esp8266/Arduino.
 
 ### #define WEBBINO_USE_WIFI
-Supports the [original Arduino WiFi shield](https://store.arduino.cc/arduino-wifi-shield) **AND** the ESP32 as a standalone board. For the latter you will need to install the [ESP32 core](https://github.com/espressif/arduino-esp32).
+Supports the [original Arduino WiFi shield](https://store.arduino.cc/arduino-wifi-shield) (untested) **AND** the ESP32 as a standalone board. For the latter you will need to install the [ESP32 core](https://github.com/espressif/arduino-esp32).
 
 ### #define WEBBINO_USE_WIFI101
 Supports WINC1500-based shields through the *WiFi101* library that can be installed through the Library Manager. Note that **this is currently experimental and might not work.**
