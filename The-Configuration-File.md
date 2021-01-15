@@ -39,3 +39,117 @@ Supports Digistump's [DigiX](http://digistump.com/products/50) clone of the Ardu
 
 ### #define WEBBINO_USE_TEENSY41_NATIVE
 Supports the native Ethernet controller built in the MCU used on PJRC's Teensy 4.1 board. This requires installing the [Teensyduino support package](https://www.pjrc.com/teensy/td_download.html).
+
+
+## Content Storage Options
+
+### #define WEBBINO_ENABLE_SD
+The [[SD Content Storage|Storing Content on an SD Card]] can use two different libraries to access FAT filesystems. This will use Arduino's built-in SD library, which only allows DOS-style (i.e. 8+3 characters) file names. This implies that you will have to name your pages with a `.htm` extension instead of `.html`. If you don't like this, see below.
+
+### #define WEBBINO_ENABLE_SDFAT
+This requires [the SDFat library](https://github.com/greiman/SdFat) and allows the SD Content Storage to access files with long names (LFNs), if properly configured (see `SdFatConfig.h` in the library sources).
+
+### #define WEBBINO_ENABLE_LITTLEFS
+This is automatically enabled when compiling for the ESP8266 and ESP32 and allows storing web content in the filesystem-on-flash that is built into these microcontrollers, but it can be disabled if desired. Please refer to [this page](https://github.com/lorol/arduino-esp32fs-plugin) for further information on how to take advantage of this feature.
+
+### #define WEBBINO_ENABLE_SPIFFS (**DEPRECATED**)
+This enables support for an older mechanism that was very similar to LittleFS. **It is now DEPRECATED and will be removed in a future version**.
+
+## Advanced Options
+
+### #define ENABLE_PAGE_FUNCTIONS
+This enables support for [[Page Functions]]. It is enabled by default and should not be turned off unless you don't need this feature and you are really low on flash.
+
+### #define ENABLE_HTTPAUTH
+Define this to enable support for [HTTP Basic Authorization](https://en.wikipedia.org/wiki/Basic_access_authentication).
+
+
+#ifdef ENABLE_HTTPAUTH
+/*   Maximum length of username:password string
+ */
+#define MAX_USERPASS_LEN 32
+#endif
+
+/*   By default only the GET HTTP method/verb is supported (i.e.: all requests are
+ *   implicitly assumed to be GETS). Define this to enable the parsing of the
+ *   actual method, which will be available in page functions.
+ */
+//~ #define ENABLE_ALL_METHODS
+
+/*   Enable some features that will help implementing REST services. Note that you
+ *   should probably enable ENABLE_ALL_METHODS with this.
+ */
+//~ #define ENABLE_REST
+
+/*   By default, only MIME types for html, css, js, png, jpeg, gif and ico files
+ *   are enabled. Define this to enable some extra types, namely xml, pdf, zip and
+ *   gz files.
+ */
+//~ #define ENABLE_EXTRA_MIMETYPES
+
+/*   Define to enable support for tag substitutions, i.e.: replace #TAGS#
+ *   in served pages
+ */
+#define ENABLE_TAGS
+
+
+/* FOURTH: Adjust, only if necessary, some library parameters
+ * ----------------------------------------------------------
+ */
+
+/*   Character that delimits tags - Make sure this is a *byte* and not a char
+ */
+const byte TAG_CHAR = static_cast<byte> ('$');
+
+/*   Maximum length of a tag name
+ */
+#define MAX_TAG_LEN 24
+
+/*   Maximum length of a filename in the Flash storage
+ */
+#define MAX_FLASH_FNLEN 16
+
+/*   Maximum length of a get parameter name and value
+ */
+#define BUF_LEN 32
+
+/*   Maximum length of an URL to process
+ */
+#define MAX_URL_LEN 128
+
+/*   TCP port the server will listen on
+ *
+ *   NOTE: Port 80 can not be used with DigiFi
+ *   NOTE: Currently changing this will have no effect with most cards, FIXME
+ */
+#define SERVER_PORT 80
+
+/*   Size of output buffer. This speeds up transmission, by sending clients more
+ *   than one character at a time. Size it appropriately according to available
+ *   RAM. Theoretically it could be reduced to 1, but this has not been tested.
+ */
+#define CLIENT_BUFSIZE 64
+
+/*   Maximum time in milliseconds without receiving characters after which a
+ *   client connection is dropped. Solves hanging connection from Chrome on OSX.
+ *   Undefine to turn off this feature.
+ *
+ *   NOTE: This feature is not available on ENC28J60 when using the EtherCard
+ *         library.
+ *
+ *   Implemented by gpb01, thanks!
+ */
+#define CLIENT_TIMEOUT 2500
+
+
+/* FIFTH: choose if you want to see on the serial terminal the Debug messages
+ * --------------------------------------------------------------------------
+ */
+
+/*   DEFINE this to DISABLE debug messages
+ */
+#define WEBBINO_NDEBUG
+
+/*   Enable verbose HTTP request parser
+ */
+//~ #define VERBOSE_REQUEST_PARSER
