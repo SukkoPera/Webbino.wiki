@@ -1,4 +1,5 @@
 * [[Welcome!|Home]]
+* [[Installation]]
 * Tutorial
   * [[First steps]] 
   * [[Replacement Tags]]
