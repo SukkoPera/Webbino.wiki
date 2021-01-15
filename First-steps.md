@@ -20,20 +20,25 @@ Here we declare two objects: the first one will let you interact with the actual
 #if defined (WEBBINO_USE_ENC28J60)
 	#include <WebbinoInterfaces/ENC28J60.h>
 	NetworkInterfaceENC28J60 netint;
+
+	#define MAC_ADDRESS 0x00,0x11,0x22,0x33,0x44,0x55
+
+	// Ethernet Slave Select pin
+	const byte ETH_SS_PIN = SS;
 #elif defined (WEBBINO_USE_WIZ5100) || defined (WEBBINO_USE_WIZ5500) || \
-	  defined (WEBBINO_USE_ENC28J60_UIP)
+	  defined (WEBBINO_USE_ENC28J60_UIP) || defined (WEBBINO_USE_TEENSY41_NATIVE)
 	#include <WebbinoInterfaces/WIZ5x00.h>
 	NetworkInterfaceWIZ5x00 netint;
 
 	#define MAC_ADDRESS 0x00,0x11,0x22,0x33,0x44,0x55
 
-	// ENC28J60_UIP also needs an SS pin
-	const byte SS_PIN = SS;
+   // This is ignored for Teensy 4.1
+	const byte ETH_SS_PIN = SS;
 #elif defined (WEBBINO_USE_ESP8266)
 	#include <WebbinoInterfaces/AllWiFi.h>
 
 	#include <SoftwareSerial.h>
-	SoftwareSerial swSerial (6, 7);
+	SoftwareSerial espSerial (6, 7);
 
 	// Wi-Fi parameters
 	#define WIFI_SSID        "ssid"
@@ -82,7 +87,7 @@ const Page* const pages[] PROGMEM = {
 	NULL
 };
 ```
-This is just [[what the content conversion script produced|Preparing Content for the Flash Storage]], copied verbatim into the sketch.
+This is just [[what the content conversion script|Preparing Content for the Flash Storage]] produced, copied verbatim into the sketch.
 
 ```c
 /******************************************************************************
@@ -102,15 +107,15 @@ We have finally got to the `setup()` function! It starts initializing the serial
 
 ```c
 #if defined (WEBBINO_USE_ENC28J60) || defined (WEBBINO_USE_WIZ5100) || \
-	defined (WEBBINO_USE_WIZ5500)
+	defined (WEBBINO_USE_WIZ5500) || defined (WEBBINO_USE_ENC28J60_UIP)
+	byte mac[6] = {MAC_ADDRESS};
+	bool ok = netint.begin (mac, ETH_SS_PIN);
+#elif defined (WEBBINO_USE_TEENSY41_NATIVE)
 	byte mac[6] = {MAC_ADDRESS};
 	bool ok = netint.begin (mac);
-#elif defined (WEBBINO_USE_ENC28J60_UIP)
-	byte mac[6] = {MAC_ADDRESS};
-	bool ok = netint.begin (mac, SS_PIN);
 #elif defined (WEBBINO_USE_ESP8266)
-	swSerial.begin (9600);
-	bool ok = netint.begin (swSerial, WIFI_SSID, WIFI_PASSWORD);
+	espSerial.begin (9600);
+	bool ok = netint.begin (espSerial, WIFI_SSID, WIFI_PASSWORD);
 #elif defined (WEBBINO_USE_WIFI) || defined (WEBBINO_USE_WIFI101) || \
 	  defined (WEBBINO_USE_ESP8266_STANDALONE) || defined (WEBBINO_USE_FISHINO)
 	bool ok = netint.begin (WIFI_SSID, WIFI_PASSWORD);
