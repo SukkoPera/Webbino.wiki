@@ -12,7 +12,7 @@ FlashStorage flashStorage;
 ```
 Here we declare two objects: the first one will let you interact with the actual webserver component in your code, while the second one is the *Content Storage* of choice, that is where the web pages (and all the rest of the content you want to make available) will reside. Webbino allows you to store your content in different places, it's up to you to choose the one that is better suited to your application:
 - Here we use the `FlashStorage`, which basically embeds the content inside the sketch. This is nice, as you won't have to waste a huge SD card for a few simple pages, but at the same time the content will occupy space inside your flash (remember this is only 32 kB on an Arduino Uno!), limiting the size of your code. It is a good choice when all you have to serve is a few small files. To learn how to convert HTML and other files so that they can be used with this Storage, please have a look at [[this page|Preparing Content for the Flash Storage]].
-- If you have to serve many files, the [SdStorage](TODO) is probably a better idea: after all you already have an SD slot on your Ethernet Shield, so why not make use of it?
+- If you have to serve many files, the [[SdStorage|Storing Content on an SD Card]] is probably a better idea: after all you already have an SD slot on your Ethernet Shield, so why not make use of it?
 - If you are using an ESP8266 or ESP32, you also have another choice: these microcontrollers usually have so large flash memories (4 MB!) that it would be very hard to fill them all with code, so they can also host a filesystem where you can put any files you want. The [LittleFS](TODO) Storage will then help you serve those files with Webbino.
 
 ```c
@@ -62,9 +62,9 @@ Here we declare two objects: the first one will let you interact with the actual
 	NetworkInterfaceDigiFi netint;
 #endif
 ```
-I'm sure this section has scared many people away from Webbino, but it is there to give you a very exciting possibility, which is the ability to move the same sketch from a supported platform to another: suppose you start developing for an Arduino Uno with an Ethernet shield. Then you decide you want to go wireless and move to an ESP8266: these lines will allow you to do that **without a single change in your sketch**! Well, I lied a bit there: you can copy this section as-is to a new sketch, but you will have to make a few changes to be honest, as different platforms require different parameters. For instance, if you are using a WiFi board, you will need to set the network SSID and password, the WIZ5100 (the chip used on the official Arduino Ethernet shield) needs a MAC address and a CS pin, etc. If you look closely, this section is divided in several sub-sections, one per supported platform, and you will only have to customize the parameters for the one for the platform you are using. After this section has been executed, an object named `netint` will be created, which Webbino will use to interact with the network interface of the platform you are using.
+I'm sure this section has scared many people away from Webbino, but it is there to give you a very exciting possibility, which is the ability to move the same sketch from a supported platform to another: suppose you start developing for an Arduino Uno with an Ethernet shield. Then you decide you want to go wireless and move to an ESP8266: these lines will allow you to do that **without a single change in your sketch**! Well, I lied a bit there: you can copy this section as-is to a new sketch, but you will have to make a few changes to be honest, as different platforms require different parameters. For instance, if you are using a WiFi board, you will need to set the network SSID and password, the Ethernet shield needs a MAC address and a CS pin, etc. If you look closely, this section is divided in several sub-sections, one per supported platform, and you will only have to customize the parameters for the one for the platform you are using. After this section has been executed, an object named `netint` will be created, which Webbino will use to interact with the network interface of the platform you are using.
 
-At this point you might ask: *Where do I choose the platform I want to use?* Good question, the answer is [[here|The-Configuration-File]].
+At this point you might ask: *Where do I choose the platform I want to use?* Good question, the answer is [[here|The Configuration File]].
 
 ```c
 /******************************************************************************
@@ -82,7 +82,7 @@ const Page* const pages[] PROGMEM = {
 	NULL
 };
 ```
-This is just what the content conversion script produced, copied verbatim into the sketch.
+This is just [[what the content conversion script produced|Preparing Content for the Flash Storage]], copied verbatim into the sketch.
 
 ```c
 /******************************************************************************
@@ -118,7 +118,7 @@ We have finally got to the `setup()` function! It starts initializing the serial
 	bool ok = netint.begin ();
 #endif
 ```
-Another scary section that resembles the one above. This just calls the initialization method on the `netint` object that was created above, passing the parameters that were defined in the preceding scary section and storing the result in the `ok` variable: if the network interface was initialized correctly, this will be`, otherwise it will be `false`. The good news: there's no need to touch anything in here, just copy as-is in your sketch!
+Another scary section that resembles the one above. This calls the initialization method on the `netint` object that was created above, passing the parameters that were defined in the preceding scary section and storing the result in the `ok` variable: if the network interface was initialized correctly, this will be `true` otherwise it will be `false`. The good news: there's no need to touch anything in here, just copy as-is in your sketch!
 
 ```c
 	if (!ok) {
@@ -134,7 +134,7 @@ Another scary section that resembles the one above. This just calls the initiali
 		Serial.print (F("- Default Gateway: "));
 		Serial.println (netint.getGateway ());
 ```
-Here we just tell the user about the result of the initialization of the network interface. If it failed, we'll block forever, since there's some problem that needs to be solved before we can do anything (No cable? No WiFi coverage?).
+Here we tell the user about the result of the initialization of the network interface. If it failed, we'll block forever (*42* is *the answer to life, the universe and everything* and that includes *How long is forever?*), since there's some problem that needs to be solved before we can do anything (No WiFi coverage? Your cat played too much with your Ethernet cable?).
 
 ```c
 		webserver.begin (netint);
