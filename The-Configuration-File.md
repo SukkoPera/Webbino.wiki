@@ -57,7 +57,8 @@ Note that you might need to install [the LITTLEFS library](https://github.com/lo
 ### #define WEBBINO_ENABLE_SPIFFS (**DEPRECATED**)
 This enables support for an older mechanism that was very similar to LittleFS. **It is now DEPRECATED and will be removed in a future version**.
 
-## Advanced Options
+
+## Optional Features
 
 ### #define ENABLE_PAGE_FUNCTIONS
 This enables support for [[Page Functions]]. It is enabled by default and should not be turned off unless you don't need this feature and you are really low on flash.
@@ -65,8 +66,6 @@ This enables support for [[Page Functions]]. It is enabled by default and should
 ### #define ENABLE_HTTPAUTH
 Define this to enable support for [HTTP Basic Authorization](https://en.wikipedia.org/wiki/Basic_access_authentication).
 
-### #define MAX_USERPASS_LEN 32
-This is the maximum length of the `username:password` string that needs to be hashed for validating Basic Authorization requests.
 
 ### #define ENABLE_ALL_METHODS
 By default only the `GET` HTTP method/verb is supported (i.e.: all requests are implicitly assumed to be `GET`s). Define this to enable the parsing of the actual method that was passed in the request. It will be made available to [[Page Functions]] through the `HttpRequest` object.
@@ -81,56 +80,44 @@ Enables some features that will help implementing REST services. Note that you s
 ### #define ENABLE_EXTRA_MIMETYPES
 By default, only MIME types for `html`, `css`, `js`, `png`, `jpeg`, `gif` and `ico` files are enabled. Define this to enable some extra types, namely `xml`, `pdf`, `zip` and `gz`.
 
-### #define ENABLE_TAGS
-Enables support for [[Replacement Tags]], i.e.: replace $TAGS$ in served pages. Enabled by default.
-
 
 ## Internal Options
 You probably should not touch these, but they might be tweaked if you are low on RAM/flash.
 
-/*   Character that delimits tags - Make sure this is a *byte* and not a char
- */
-const byte TAG_CHAR = static_cast<byte> ('$');
+### const byte TAG_CHAR = static_cast<byte> ('$');
+Character that delimits tags.
 
-/*   Maximum length of a tag name
- */
-#define MAX_TAG_LEN 24
+**NOTE:** Make sure this is a `byte` and not a `char`.
 
-/*   Maximum length of a filename in the Flash storage
- */
-#define MAX_FLASH_FNLEN 16
+### #define MAX_TAG_LEN 24
+Maximum length of a replacement tag placeholder.
 
-/*   Maximum length of a get parameter name and value
- */
-#define BUF_LEN 32
+### #define MAX_FLASH_FNLEN 16
+Maximum length of a filename in the [[Flash storage|First Steps]].
 
-/*   Maximum length of an URL to process
- */
-#define MAX_URL_LEN 128
+### #define BUF_LEN 32
+Maximum length of a GET-style URL parameter name and value.
 
-/*   TCP port the server will listen on
- *
- *   NOTE: Port 80 can not be used with DigiFi
- *   NOTE: Currently changing this will have no effect with most cards, FIXME
- */
-#define SERVER_PORT 80
+### #define MAX_URL_LEN 128
+Maximum length of an URL to process.
 
-/*   Size of output buffer. This speeds up transmission, by sending clients more
- *   than one character at a time. Size it appropriately according to available
- *   RAM. Theoretically it could be reduced to 1, but this has not been tested.
- */
-#define CLIENT_BUFSIZE 64
+### #define SERVER_PORT 80
+TCP port the server will listen on.
 
-/*   Maximum time in milliseconds without receiving characters after which a
- *   client connection is dropped. Solves hanging connection from Chrome on OSX.
- *   Undefine to turn off this feature.
- *
- *   NOTE: This feature is not available on ENC28J60 when using the EtherCard
- *         library.
- *
- *   Implemented by gpb01, thanks!
- */
-#define CLIENT_TIMEOUT 2500
+**NOTE:** Port 80 can not be used on DigiFi.
+**NOTE:** Currently changing this will have no effect with most cards. Sorry.
+
+### #define CLIENT_BUFSIZE 64
+ Size of output buffer. This speeds up transmission, by sending clients more than one character at a time. Size it appropriately according to available RAM. Theoretically it could be reduced to 1, but this has not been tested.
+
+### #define MAX_USERPASS_LEN 32
+This is the maximum length of the `username:password` string that needs to be hashed for validating Basic Authorization requests.
+
+### #define CLIENT_TIMEOUT 2500
+Maximum time in milliseconds without receiving characters after which a client connection is dropped. Solves hanging connection from Chrome on OSX. Undefine to turn off this feature.
+
+**NOTE:** This feature is not available on ENC28J60 when using the EtherCard library.
+
 
 ## Debug Options
 You are not going to need these unless you are a developer, in which case I'll let you figure out what they do on your own ;).
