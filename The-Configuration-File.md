@@ -75,7 +75,7 @@ By default only the `GET` HTTP method/verb is supported (i.e.: all requests are 
 **This feature is currently EXPERIMENTAL.**
 
 ### #define ENABLE_REST
-Enables some features that will help implementing REST services. Note that you should probably enable `ENABLE_ALL_METHODS` if you need this.
+Enables some features that will help implementing REST services. Note that you should probably enable `ENABLE_ALL_METHODS` too, if you need this.
 
 **This feature is currently VEEEERY EXPERIMENTAL and UNDOCUMENTED.**
 
