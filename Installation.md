@@ -10,4 +10,4 @@ Webbino requires the [PString library](http://arduiniana.org/libraries/pstring/)
 
 Besides that, [the various platform backends](https://github.com/SukkoPera/Webbino/wiki/The-Configuration-File#platform-selection) might depend on different networking libraries or cores.
 
-Whenever an external library is needed, you are recommended to install the latest version.
+Whenever an external library is needed, you are recommended to **always install the latest available version**.
