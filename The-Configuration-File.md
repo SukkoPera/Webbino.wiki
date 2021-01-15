@@ -60,12 +60,14 @@ This enables support for an older mechanism that was very similar to LittleFS. *
 
 ## Optional Features
 
+### #define ENABLE_TAGS
+Enables support for [[Replacement Tags]], i.e.: replace $TAGS$ in served pages. Enabled by default.
+
 ### #define ENABLE_PAGE_FUNCTIONS
 This enables support for [[Page Functions]]. It is enabled by default and should not be turned off unless you don't need this feature and you are really low on flash.
 
 ### #define ENABLE_HTTPAUTH
 Define this to enable support for [HTTP Basic Authorization](https://en.wikipedia.org/wiki/Basic_access_authentication).
-
 
 ### #define ENABLE_ALL_METHODS
 By default only the `GET` HTTP method/verb is supported (i.e.: all requests are implicitly assumed to be `GET`s). Define this to enable the parsing of the actual method that was passed in the request. It will be made available to [[Page Functions]] through the `HttpRequest` object.
