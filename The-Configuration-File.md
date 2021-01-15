@@ -52,6 +52,8 @@ This requires [the SDFat library](https://github.com/greiman/SdFat) and allows t
 ### #define WEBBINO_ENABLE_LITTLEFS
 This is automatically enabled when compiling for the ESP8266 and ESP32 and allows storing web content in the filesystem-on-flash that is built into these microcontrollers, but it can be disabled if desired. Please refer to [this page](https://github.com/lorol/arduino-esp32fs-plugin) for further information on how to take advantage of this feature.
 
+Note that you might need to install [the LITTLEFS library](https://github.com/lorol/LITTLEFS) on ESP32.
+
 ### #define WEBBINO_ENABLE_SPIFFS (**DEPRECATED**)
 This enables support for an older mechanism that was very similar to LittleFS. **It is now DEPRECATED and will be removed in a future version**.
 
@@ -63,39 +65,29 @@ This enables support for [[Page Functions]]. It is enabled by default and should
 ### #define ENABLE_HTTPAUTH
 Define this to enable support for [HTTP Basic Authorization](https://en.wikipedia.org/wiki/Basic_access_authentication).
 
-
-#ifdef ENABLE_HTTPAUTH
-/*   Maximum length of username:password string
- */
-#define MAX_USERPASS_LEN 32
-#endif
-
-/*   By default only the GET HTTP method/verb is supported (i.e.: all requests are
- *   implicitly assumed to be GETS). Define this to enable the parsing of the
- *   actual method, which will be available in page functions.
- */
-//~ #define ENABLE_ALL_METHODS
-
-/*   Enable some features that will help implementing REST services. Note that you
- *   should probably enable ENABLE_ALL_METHODS with this.
- */
-//~ #define ENABLE_REST
-
-/*   By default, only MIME types for html, css, js, png, jpeg, gif and ico files
- *   are enabled. Define this to enable some extra types, namely xml, pdf, zip and
- *   gz files.
- */
-//~ #define ENABLE_EXTRA_MIMETYPES
-
-/*   Define to enable support for tag substitutions, i.e.: replace #TAGS#
- *   in served pages
- */
-#define ENABLE_TAGS
+### #define MAX_USERPASS_LEN 32
+This is the maximum length of the `username:password` string that needs to be hashed for validating Basic Authorization requests.
 
 
-/* FOURTH: Adjust, only if necessary, some library parameters
- * ----------------------------------------------------------
- */
+### #define ENABLE_ALL_METHODS
+By default only the `GET` HTTP method/verb is supported (i.e.: all requests are implicitly assumed to be `GET`s). Define this to enable the parsing of the actual method that was passed in the request. It will be made available to [[Page Functions]] through the `HttpRequest` object.
+
+**This feature is currently EXPERIMENTAL.**
+
+### #define ENABLE_REST
+Enables some features that will help implementing REST services. Note that you should probably enable `ENABLE_ALL_METHODS` if you need this.
+
+**This feature is currently VEEEERY EXPERIMENTAL.**
+
+### #define ENABLE_EXTRA_MIMETYPES
+By default, only MIME types for `html`, `css`, `js`, `png`, `jpeg`, `gif` and `ico` files are enabled. Define this to enable some extra types, namely `xml`, `pdf`, `zip` and `gz`.
+
+### #define ENABLE_TAGS
+Enables support for [[Replacement Tags]], i.e.: replace $TAGS$ in served pages. Enabled by default.
+
+
+## Internal Options
+You probably should not touch these, but they might be tweaked if you are low on RAM/flash.
 
 /*   Character that delimits tags - Make sure this is a *byte* and not a char
  */
@@ -141,15 +133,10 @@ const byte TAG_CHAR = static_cast<byte> ('$');
  */
 #define CLIENT_TIMEOUT 2500
 
+## Debug Options
+You are not going to need these unless you are a developer, in which case I'll let you figure out what they do on your own ;).
 
-/* FIFTH: choose if you want to see on the serial terminal the Debug messages
- * --------------------------------------------------------------------------
- */
+### #define WEBBINO_NDEBUG
+DEFINE this to DISABLE debug messages
 
-/*   DEFINE this to DISABLE debug messages
- */
-#define WEBBINO_NDEBUG
-
-/*   Enable verbose HTTP request parser
- */
-//~ #define VERBOSE_REQUEST_PARSER
+### #define VERBOSE_REQUEST_PARSER
